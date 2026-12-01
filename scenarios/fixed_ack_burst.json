@@ -1,0 +1,52 @@
+{
+  "name": "fixed-ack-blackout-recovery-burst",
+  "description": "3 groups / 28 messages; scripted data loss [8,11); continuous ACK loss [14,54); recovery ACK burst of 16 slots from slot 54.",
+  "rto": 6,
+  "max_slots": 400,
+  "window": 12,
+  "group_min_share": 0.3333333333333333,
+  "class_shares": {
+    "ack": 0.25,
+    "retx": 0.35,
+    "new": 0.4
+  },
+  "groups": [
+    {
+      "gid": "g0",
+      "messages": 14,
+      "arrival_slot": 0,
+      "arrival_step": 0,
+      "weight": 1.0
+    },
+    {
+      "gid": "g1",
+      "messages": 8,
+      "arrival_slot": 0,
+      "arrival_step": 0,
+      "weight": 1.0
+    },
+    {
+      "gid": "g2",
+      "messages": 6,
+      "arrival_slot": 0,
+      "arrival_step": 0,
+      "weight": 1.0
+    }
+  ],
+  "loss_windows": [
+    {
+      "kind": "data",
+      "start": 8,
+      "end": 11
+    },
+    {
+      "kind": "ack",
+      "start": 14,
+      "end": 54
+    }
+  ],
+  "ack_burst": {
+    "start": 54,
+    "length": 16
+  }
+}
